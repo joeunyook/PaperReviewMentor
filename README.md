@@ -5,7 +5,9 @@ Project Topic: A RAG research assistant that helps junior authors see examples o
 Dataset: I used the ICLR 2026 public dataset from OpenReview (13,420 papers) as ICLR is one of the very few conferences that release rejected papers.
 * Dropped: withdrawn and desk rejected papers, papers with fewer than 2 reviews, and papers every reviewer rejected (because clear rejection will not teach anything useful.
 * Preprocessed: each review split into points, each point labelled with a review aspect by an LLM.
-* In repo (runs without an API key): papers, labelled review points, SPECTER2 vectors.
+* In this repo under /data folder : papers, labelled review points, SPECTER2 vectors are all there
+* This repo runs without API key so retrieval works fully, but not LLM summary (see below pipeline diagram for more information)
+
 
 ## Coding Tool and Resource Disclosure
 

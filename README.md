@@ -1,9 +1,9 @@
 # Overview
 
-Project Topic: A RAG research assistant that helps junior authors see examples of good (accepted as oral, spotlight, or with high scores) vs. weak (borderline rejected) papers before submission by showing what conference peer reviewers identified as strengths and weaknesses in papers similar to theirs. The user query specifies a research area and topic (or even an abstract), for example, “offline RL benchmarks,” and the system then retrieves comparable papers with their OpenReview reviews, rebuttals, and decisions. It summarizes the community's perceptions based on human reviews, with direct OpenReview links to good and bad papers.
+Project Topic: A RAG research assistant that helps junior authors see examples of good (accepted as oral, spotlight, or with high scores) vs. weak (borderline rejected) papers before submission by showing what peer reviewers in the community identified as strengths and weaknesses in similar papers of their topic. The user query specifies a research topic or the full tentative abstract, for example, “offline RL benchmarks,” then system retrieves comparable papers with their OpenReview reviews, rebuttals, and decisions. The idea is to intuitively retreive the community's perceptions based on human reviews, with direct OpenReview links to good and bad papers.
 
-Dataset: I used the ICLR 2026 public dataset from OpenReview (13,420 papers).
-* Dropped: withdrawn and desk rejected papers, papers with fewer than 2 reviews, and papers every reviewer rejected.
+Dataset: I used the ICLR 2026 public dataset from OpenReview (13,420 papers) as ICLR is one of the very few conferences that release rejected papers.
+* Dropped: withdrawn and desk rejected papers, papers with fewer than 2 reviews, and papers every reviewer rejected (because clear rejection will not teach anything useful.
 * Preprocessed: each review split into points, each point labelled with a review aspect by an LLM.
 * In repo (runs without an API key): papers, labelled review points, SPECTER2 vectors.
 

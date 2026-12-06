@@ -14,7 +14,7 @@ _To be completed by the author._
 ## Pipeline
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "28px", "fontFamily": "Helvetica, Arial, sans-serif", "lineColor": "#222222"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 70, "padding": 24, "wrappingWidth": 460}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "28px", "fontFamily": "Helvetica, Arial, sans-serif", "lineColor": "#8C8C8C"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 70, "padding": 24, "wrappingWidth": 460}}}%%
 flowchart LR
     Q["<b>Query</b><br/>“offline RL benchmarks”"]
     G1["<b>Gate 1 · Retrieve</b><br/>Accepted vs Rejected papers<br/>+ OpenReview links"]
@@ -24,6 +24,7 @@ flowchart LR
 
     Q --> G1 --> G2 --> L
     T --> G2
+    linkStyle default stroke:#8C8C8C,stroke-width:3px
 
     classDef query fill:#FFFFFF,stroke:#222222,stroke-width:3px,color:#111111
     classDef blue fill:#B3DDF0,stroke:#1F77A8,stroke-width:3px,color:#111111

@@ -1,0 +1,21 @@
+query_id,difficulty,query,relevant_areas
+E1,easy,policy optimization for multi-agent reinforcement learning,reinforcement learning
+E2,easy,expressive power of message passing graph neural networks,learning on graphs and other geometries & topologies
+E3,easy,convergence of stochastic gradient descent for nonconvex optimization,optimization | learning theory
+E4,easy,membership inference attacks and differential privacy,"alignment, fairness, safety, privacy, and societal considerations"
+E5,easy,time series forecasting with transformers,learning on time series and dynamical systems
+M1,medium,mechanistic interpretability of attention heads in language models,"interpretability and explainable AI | foundation or frontier models, including LLMs"
+M2,medium,text-to-video diffusion generation,"generative models | applications to computer vision, audio, language, and other modalities"
+M3,medium,benchmark for evaluating LLM agents on web navigation tasks,"datasets and benchmarks | foundation or frontier models, including LLMs"
+M4,medium,uncertainty quantification with Bayesian neural networks,"probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)"
+M5,medium,self-supervised contrastive representation learning for images,"unsupervised, self-supervised, semi-supervised, and supervised representation learning | applications to computer vision, audio, language, and other modalities"
+H1,hard,machine learning interatomic potentials for materials simulation,"applications to physical sciences (physics, chemistry, biology, etc.)"
+H2,hard,causal discovery from observational data,causal reasoning
+H3,hard,encoding models that predict fMRI brain responses,applications to neuroscience & cognitive science
+H4,hard,LLM inference serving and KV cache management,"infrastructure, software libraries, hardware, systems, etc. | foundation or frontier models, including LLMs"
+H5,hard,"Continual learning systems must acquire new tasks over time without forgetting earlier ones. Existing replay-based methods store past samples, which raises memory and privacy concerns. We propose a replay-free approach that regularizes the drift of task-relevant parameters and adapts lightweight modules for each new task. On class-incremental benchmarks our method reduces catastrophic forgetting and outperforms regularization baselines while using a fraction of the memory.","transfer learning, meta learning, and lifelong learning"
+O1,off_topic,recipe for vegan lasagna,
+O2,off_topic,how to renew a Canadian passport,
+O3,off_topic,best hiking trails in Banff,
+O4,off_topic,history of jazz music in New Orleans,
+O5,off_topic,what is the capital of France,

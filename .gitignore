@@ -1,0 +1,28 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+credentials*.json
+
+# Data that is rebuilt from OpenReview (large); the runtime data in data/processed and data/index is committed
+data/raw/
+data/aspects/
+data/processed/*/reviews.parquet
+data/processed/*/responses.parquet
+data/processed/*/meta_reviews.parquet
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.gradio/

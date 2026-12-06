@@ -1,0 +1,10 @@
+{
+  "n_queries": 20,
+  "n_topic": 15,
+  "n_off_topic": 5,
+  "mean_precision@10": 0.86,
+  "mean_precision@10_easy": 0.94,
+  "mean_precision@10_hard": 0.8,
+  "mean_precision@10_medium": 0.84,
+  "abstention_accuracy": 1.0
+}

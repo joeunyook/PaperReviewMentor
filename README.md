@@ -1,0 +1,142 @@
+# Overview
+
+Project Topic: A RAG research assistant that helps junior authors see examples of good (accepted as oral, spotlight, or with high scores) vs. weak (borderline rejected) papers before submission by showing what conference peer reviewers identified as strengths and weaknesses in papers similar to theirs. The user query specifies a research area and topic (or even an abstract), for example, “offline RL benchmarks,” and the system then retrieves comparable papers with their OpenReview reviews, rebuttals, and decisions. It summarizes the community's perceptions based on human reviews, with direct OpenReview links to good and bad papers.
+
+Dataset: I used the ICLR 2026 public dataset from OpenReview (13,420 papers).
+* Dropped: withdrawn and desk rejected papers, papers with fewer than 2 reviews, and papers every reviewer rejected.
+* Preprocessed: each review split into points, each point labelled with a review aspect by an LLM.
+* In repo (runs without an API key): papers, labelled review points, SPECTER2 vectors.
+
+## Coding Tool and Resource Disclosure
+
+_To be completed by the author._
+
+## Pipeline
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "28px", "fontFamily": "Helvetica, Arial, sans-serif", "lineColor": "#222222"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 70, "padding": 24, "wrappingWidth": 460}}}%%
+flowchart LR
+    Q["<b>Query</b><br/>“offline RL benchmarks”"]
+    G1["<b>Gate 1 · Retrieve</b><br/>Accepted vs Rejected papers<br/>+ OpenReview links"]
+    G2["<b>Gate 2 · Compare</b><br/>Top-3 review aspects separating<br/>Accepted vs Rejected<br/>+ verbatim reviewer quotes"]
+    L["<b>LLM summary</b><br/>(needs LLM API)"]
+    T["<b>Review aspects</b><br/>novelty · soundness · baselines<br/>clarity · reproducibility · etc"]
+
+    Q --> G1 --> G2 --> L
+    T --> G2
+
+    classDef query fill:#FFFFFF,stroke:#222222,stroke-width:3px,color:#111111
+    classDef blue fill:#B3DDF0,stroke:#1F77A8,stroke-width:3px,color:#111111
+    classDef orange fill:#FAD7A8,stroke:#C77A1A,stroke-width:3px,color:#111111
+    classDef red fill:#F8D7D5,stroke:#B5443A,stroke-width:3px,color:#111111,stroke-dasharray:8 6
+    classDef source fill:#FFFFFF,stroke:#222222,stroke-width:2px,color:#111111
+    class Q query
+    class G1 blue
+    class G2 orange
+    class L red
+    class T source
+```
+
+* **Preprocessing (offline, once):** reviews were split into 103,503 points (strengths and weaknesses), and every
+  paper was embedded with SPECTER2.
+* **Query understanding:** SPECTER2 is a small embedding model (110M parameters) trained on scientific papers and
+  their citations. A short topic query uses its search adapter. A pasted abstract (40 words or more) is matched paper to
+  paper. BM25 keyword search runs alongside to catch exact terms such as method names.
+* **Review aspects:** the categories come from the ASAP-Review taxonomy (Yuan, Liu and Neubig, 2022), adapted to 10
+  aspects: novelty, soundness, empirical gains, experimental scope, baselines, ablation, clarity, reproducibility,
+  significance, efficiency. The LLM only chose a label for each point and never wrote text, so every quote is verbatim.
+* **Gate 1 · Retrieve** (no LLM, under 1 second): returns similar **Accepted** papers (oral, or poster with mean
+  rating 6.5 or more) and **Borderline rejected** papers (mean rating 4.5 or more), each with its OpenReview link.
+  Queries with no similar papers are refused.
+* **Gate 2 · Compare** (no LLM at query time): counts, for each aspect, the papers where at least two reviewers raised
+  it, and shows the 3 aspects with the largest gap between rejected and accepted papers, with quotes linked to the
+  exact review.
+* **LLM summary** (button, **requires an API key**): short tips that cite only the reviewers, quotes and counts on the
+  page. Every citation, reviewer id and count is checked in code, so an unverified summary is never shown.
+
+## Written answers and slides
+
+* Q1 to Q4 answers: [docs/answers.pdf](docs/answers.pdf)
+* Q5 slides: [docs/slides.pdf](docs/slides.pdf)
+
+## How to use
+
+1. Clone the repository (the data needed to run is included) and install it with Python 3.10 or newer:
+   ```bash
+   git clone <repository-url> && cd <repository-folder>
+   python -m venv .venv && source .venv/bin/activate
+   pip install -e ".[dev]"
+   ```
+2. Start the web demo. The first start downloads the SPECTER2 model (about 440 MB) automatically.
+   ```bash
+   python app.py        # open http://127.0.0.1:7860
+   ```
+3. Type a research topic or paste an abstract and click **Ask**. Click **Summarize tips with LLM** for the summary.
+
+Command line instead of the web page: `python scripts/ask.py "offline RL benchmarks"`. Unit tests: `pytest`.
+
+**API key.** Everything except the LLM summary and the LLM judge runs without a key. For those, run
+`python scripts/init_secrets.py` and set `OPENROUTER_API_KEY` in the file it creates outside the repository, or
+export it. A temporary key can be provided on request.
+
+**Where an LLM is used:** aspect labelling (`scripts/tag_reviews.py`, offline), the summary button
+(`src/papermentor/generation/answer.py`) and the rubric judge (`src/papermentor/evaluation/judge.py`). Models are set
+in `src/papermentor/config.py`.
+
+## Evaluation
+
+Each result in the written answers comes from one script and is saved in `results/`.
+
+| Question | Code | Output in `results/` |
+|---|---|---|
+| Q2 Precision@10 and abstention | `python scripts/evaluate_retrieval.py` | `retrieval_eval.csv`, `retrieval_summary.json` |
+| Q3 rubric | `src/papermentor/evaluation/rubric.py` | |
+| Q4 system answers | `python scripts/generate_responses.py` | `rubric_responses.jsonl` |
+| Q4 LLM judge | `python scripts/judge_responses.py` | `rubric_llm_scores.csv`, `rubric_llm_reasons.csv` |
+| Q4 human vs LLM agreement | `python scripts/compare_scores.py` | `rubric_agreement.csv`, `rubric_all_scores.csv` |
+
+Evaluation queries and ground truth are in `data/eval/`. Manual scores are in `results/rubric_human_scores.csv`.
+The abstention thresholds were checked with `scripts/calibrate_gate.py` on separate calibration queries.
+
+## Data
+
+Committed (67 MB): `data/processed/ICLR.cc_2026_Conference/papers.parquet`, `review_points.parquet` and
+`data/index/ICLR.cc_2026_Conference/` (SPECTER2 vectors). Only public, anonymous OpenReview content is used.
+Rebuilding from OpenReview is optional and needs an account:
+
+```bash
+python scripts/fetch_openreview.py && python scripts/build_dataset.py && python scripts/build_index.py
+python scripts/tag_reviews.py && python scripts/build_review_points.py
+```
+
+## File tree
+
+```
+├── app.py                  web demo
+├── pyproject.toml          package and dependencies
+├── .env.example            names of the required secrets (template only)
+├── src/papermentor/
+│   ├── config.py           paths, models, thresholds
+│   ├── credentials.py      secrets from the environment or a private file
+│   ├── pipeline.py         query to retrieval, aspect comparison and summary
+│   ├── dataio/             OpenReview download, parsing, storage
+│   ├── retrieval/          SPECTER2, BM25, rank fusion, abstention gate
+│   ├── aspects/            review points, aspect labels, accepted vs rejected comparison
+│   ├── llm/                LLM client interface and OpenRouter implementation
+│   ├── generation/         evidence, summary writer, grounding check
+│   └── evaluation/         Precision@k, rubric, LLM judge, agreement
+├── scripts/                pipeline steps, command line, evaluations
+├── tests/                  unit tests
+├── data/                   processed data, index, evaluation queries
+├── results/                evaluation outputs
+└── docs/                   answers and slides (PDF)
+```
+
+## Resources
+
+* SPECTER2: Singh et al., "SciRepEval", EMNLP 2023. Models `allenai/specter2_base`, `allenai/specter2` and
+  `allenai/specter2_adhoc_query`, loaded with the `adapters` library.
+* BM25 with `rank-bm25`. Reciprocal rank fusion: Cormack, Clarke and Buettcher, SIGIR 2009.
+* Review aspects adapted from ASAP-Review: Yuan, Liu and Neubig, "Can We Automate Scientific Reviewing?", JAIR 2022.
+* Data: ICLR 2026 on OpenReview, collected with `openreview-py`.
+* LLM access through OpenRouter. Web interface with Gradio.

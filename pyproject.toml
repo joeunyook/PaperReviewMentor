@@ -1,0 +1,31 @@
+[project]
+name = "papermentor"
+version = "1.0.0"
+description = "How would reviewers perceive my paper? Similar accepted vs rejected ICLR 2026 papers and their reviews."
+requires-python = ">=3.10"
+dependencies = [
+    "openreview-py>=1.40",
+    "python-dotenv>=1.0",
+    "pandas>=2.0",
+    "pyarrow>=14",
+    "numpy>=1.26",
+    "requests>=2.31",
+    "torch>=2.2",
+    "transformers>=4.40",
+    "adapters>=1.0",
+    "rank-bm25>=0.2",
+    "gradio>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

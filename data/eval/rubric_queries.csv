@@ -1,0 +1,11 @@
+query_id,query
+E1,policy optimization for multi-agent reinforcement learning
+E4,membership inference attacks and differential privacy
+E5,time series forecasting with transformers
+M1,mechanistic interpretability of attention heads in language models
+M2,text-to-video diffusion generation
+M3,benchmark for evaluating LLM agents on web navigation tasks
+H1,machine learning interatomic potentials for materials simulation
+H2,causal discovery from observational data
+H4,LLM inference serving and KV cache management
+H5,"Continual learning systems must acquire new tasks over time without forgetting earlier ones. Existing replay-based methods store past samples, which raises memory and privacy concerns. We propose a replay-free approach that regularizes the drift of task-relevant parameters and adapts lightweight modules for each new task. On class-incremental benchmarks our method reduces catastrophic forgetting and outperforms regularization baselines while using a fraction of the memory."

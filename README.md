@@ -11,7 +11,7 @@ Dataset: I used the ICLR 2026 public dataset from OpenReview (13,420 papers) as 
 
 ## Coding Tool and Resource Disclosure
 
-For most of the coding tasks I used Claude Code (Claude Opus 5.5). Regarding LLM usage inside the system, I used Claude Haiku 5.5 as an LLM labeller for preprocessing the ICLR 2026 reviews, and Claude Sonnet 5.5 for the LLM summary, which generates a summary every time the summary button is clicked. For the rubric evaluation (Q4), I used Gemini 3.5 Flash as the LLM judge. All of these models are accessed through OpenRouter. For the embedding model, I used SPECTER2 (Singh et al., 2023). All of the writing for the assignment questions was written by myself. I have checked that the generated code aligns with my own understanding and design intentions
+For most of the coding tasks I used Claude Code (Claude Opus 5.5). Regarding LLM usage inside the system, I used Claude Haiku 5.5 as an LLM labeller for preprocessing the ICLR 2026 reviews, and Claude Sonnet 5.5 for the LLM summary, which generates a summary every time the summary button is clicked. For the rubric evaluation (Q4), I used Gemini 3.5 Flash as the LLM judge. All of these models are accessed through OpenRouter. For the embedding model, I used SPECTER2 (Singh et al., 2023). I used mermaid to generate the diagram below. All of the writing for the assignment questions was written by myself. I have checked that the generated code aligns with my own understanding and design intentions
 
 ## Pipeline
 

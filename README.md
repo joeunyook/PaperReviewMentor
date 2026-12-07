@@ -11,7 +11,7 @@ Dataset: I used the ICLR 2026 public dataset from OpenReview (13,420 papers) as 
 
 ## Coding Tool and Resource Disclosure
 
-_To be completed by the author._
+For most of the coding tasks I used Claude Code (Claude Opus 5.5). Regarding LLM usage inside the system, I used Claude Haiku 5.5 as an LLM labeller for preprocessing the ICLR 2026 reviews, and Claude Sonnet 5.5 for the LLM summary, which generates a summary every time the summary button is clicked. For the rubric evaluation (Q4), I used Gemini 3.5 Flash as the LLM judge. All of these models are accessed through OpenRouter. For the embedding model, I used SPECTER2 (Singh et al., 2023). All of the writing for the assignment questions was written by myself. I have checked that the generated code aligns with my own understanding and design intentions
 
 ## Pipeline
 
@@ -40,22 +40,18 @@ flowchart LR
     class T source
 ```
 
-* **Preprocessing (offline, once):** reviews were split into 103,503 points (strengths and weaknesses), and every
+* Preprocessing was done once offline and reviews were split into 103,503 points of strengths and weaknesses, then every
   paper was embedded with SPECTER2.
-* **Query understanding:** SPECTER2 is a small embedding model (110M parameters) trained on scientific papers and
-  their citations. A short topic query uses its search adapter. A pasted abstract (40 words or more) is matched paper to
-  paper. BM25 keyword search runs alongside to catch exact terms such as method names.
-* **Review aspects:** the categories come from the ASAP-Review taxonomy (Yuan, Liu and Neubig, 2022), adapted to 10
-  aspects: novelty, soundness, empirical gains, experimental scope, baselines, ablation, clarity, reproducibility,
-  significance, efficiency. The LLM only chose a label for each point and never wrote text, so every quote is verbatim.
-* **Gate 1 · Retrieve** (no LLM, under 1 second): returns similar **Accepted** papers (oral, or poster with mean
+* For query understanding I used SPECTER2 (Singh et al., 2023) which is a small embedding model (110M parameters) trained on scientific papers and their citations. BM25 keyword search runs alongside to catch exact terms such as method names. This query processing was inspired by ICLR 2027 reviewer bidding process, which I believe used embedding-based similarity of paper titles and abstracts.
+* There are core axis, (I will call them "Review Aspects") and I adopted from the ASAP-Review taxonomy (Yuan, Liu and Neubig, 2022), which used 10 aspects: novelty, soundness, empirical gains, experimental scope, baselines, ablation, clarity, reproducibility,
+  significance, efficiency. The LLM choose the label of each reviewers quote on strengths and weaknesses
+* **Gate 1 · Retrieve** (no LLM needed (i.e. no API): returns similar **Accepted** papers (oral, or poster with mean
   rating 6.5 or more) and **Borderline rejected** papers (mean rating 4.5 or more), each with its OpenReview link.
   Queries with no similar papers are refused.
-* **Gate 2 · Compare** (no LLM at query time): counts, for each aspect, the papers where at least two reviewers raised
+* **Gate 2 · Compare** (still no LLM at query time): counts, for each aspect, the papers where at least two reviewers raised
   it, and shows the 3 aspects with the largest gap between rejected and accepted papers, with quotes linked to the
   exact review.
-* **LLM summary** (button, **requires an API key**): short tips that cite only the reviewers, quotes and counts on the
-  page. Every citation, reviewer id and count is checked in code, so an unverified summary is never shown.
+* **LLM summary** (button, **requires an API key** and this repo does not include it - but will be shown in class demo): short tips that cite only the reviewers, quotes and counts on the page. I made the format precisely so zero hallucination. 
 
 ## Written answers and slides
 
